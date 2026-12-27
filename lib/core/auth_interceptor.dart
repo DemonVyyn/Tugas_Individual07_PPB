@@ -7,7 +7,7 @@ import 'secure_storage_service.dart';
 /// serta menangani HTTP 401 (session expired) secara terpusat.
 class AuthInterceptor extends Interceptor {
   final SecureStorageService _storageService;
-  uuinal VoidCallback onSessionExpired;
+  final VoidCallback onSessionExpired;
   bool _expiredHandled = false;
 
   AuthInterceptor({
