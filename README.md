@@ -74,24 +74,7 @@ lib/
 └── main.dart
 ```
 
-## 4. Alur Utama & Cara Uji (A. Spesifikasi Teknis Wajib)
-
-| # | Skenario uji | Hasil yang diharapkan |
-|---|---|---|
-| 1 | Login dengan form kosong, lalu kredensial benar | Validasi menolak input kosong; token JWT tersimpan terenkripsi; masuk Dashboard |
-| 1 | **Kill app** lalu buka kembali | `checkSession()` menemukan token → auto-login (tidak ada form login) |
-| 2 | Tekan **"Uji Request Terproteksi (Bearer Token)"** | `AuthInterceptor.onRequest` menyisipkan `Authorization: Bearer <token>`; HTTP 200 |
-| 2 | Tekan **"Simulasi Token Expired (401)"** | Token di Secure Storage terhapus, UI kembali ke Login dengan pesan **"Sesi berakhir"** |
-| 3 | Buka **Verifikasi Lapangan / Aset**, ambil foto, rekam GPS | Preview foto (XFile→File), Latitude/Longitude/akurasi meter tampil; izin ditolak → pesan ramah, tidak force close |
-| 4 | Setelah auto-login, pada layar **Sesi Terkunci** batalkan biometrik | Tetap di layar kunci; ulangi hingga verifikasi berhasil → Dashboard |
-| 5 | Build release, install APK | Nama "Smart Field Attendance", ikon kustom, tanpa banner **DEBUG** |
-
-Catatan simulasi 401: `DioClient.simulateExpiredSession()` memanggil jalur
-`AuthInterceptor.handleExpiredSession()` yang **sama** dengan `onError` saat
-respon 401 asli, sehingga pengujian dapat dilakukan tanpa server yang
-sengaja mengembalikan 401.
-
-## 5. Konfigurasi Native & Finalisasi
+## 4. Konfigurasi Native & Finalisasi
 
 - `android/app/src/main/AndroidManifest.xml`: `INTERNET`, `CAMERA`,
   `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`, `USE_BIOMETRIC`.
@@ -106,32 +89,8 @@ sengaja mengembalikan 401.
 - `debugShowCheckedModeBanner: false`, `debugPrint` hanya dalam `kDebugMode`,
   `LogInterceptor` tidak mencetak header (token tidak bocor ke log).
 
-### Build rilis
 
-```bash
-flutter build apk --release --obfuscate --split-debug-info=build/app/outputs/symbols
-# Output: build/app/outputs/flutter-apk/app-release.apk
-```
-
-Sebelum distribusi produksi, ganti `signingConfig = signingConfigs.getByName("debug")`
-pada `android/app/build.gradle.kts` dengan upload-keystore resmi
-(`android/key.properties`, tidak di-commit).
-
-## 6. Format Pengumpulan B (checklist)
-
-1. ✅ Dokumentasi langkah-langkah pengerjaan → lihat **Laporan_Tugas_Individual_07.pdf**.
-2. ⬜ Tautan repositori GitHub **publik** → isi pada laporan, contoh:
-   `https://github.com/<username>/smart-field-attendance-app`
-   ```bash
-   git init && git add . && git commit -m "Tugas Individual 07 - Smart Field Attendance"
-   git remote add origin <URL-repo-publik> && git push -u origin main
-   ```
-3. ⬜ Tautan berkas `app-release.apk` hasil `flutter build apk --release`
-   (unggah ke GitHub Release / Google Drive publik).
-4. ⬜ Tautan video demonstrasi **YouTube**, maksimal 5 menit (naskah demo ada di laporan).
-5. ⬜ Unggah laporan + tautan melalui **e-learning** pada tempat yang disediakan.
-
-## 7. Dependensi
+## Dependensi
 
 `dio ^5.7.0`, `flutter_bloc ^8.1.6`, `flutter_secure_storage ^9.2.2`,
 `image_picker ^1.1.2`, `geolocator ^13.0.1`, `permission_handler ^11.3.1`,
